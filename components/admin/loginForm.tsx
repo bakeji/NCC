@@ -138,7 +138,7 @@ export default function LoginForm(){
         
                       <div className="text-sm">
                         <a
-                          href="#"
+                          href="/admin/forgot-password"
                           className="font-medium text-purple-600 hover:text-purple-700 transition-colors"
                         >
                           Forgot password?

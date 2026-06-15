@@ -44,6 +44,15 @@ export default function BlogsPage() {
     setBlogToDelete(blog);   // ← open confirm modal
   };
 
+  const filteredBlogs = blogs.filter((blog) => {
+  if (!searchTerm.trim()) return true;
+  const term = searchTerm.toLowerCase();
+  return (
+    blog.title?.toLowerCase().includes(term) ||
+    blog.author?.toLowerCase().includes(term) ||
+    blog.category?.toLowerCase().includes(term)
+  );
+});
  
 
   return (
@@ -76,7 +85,7 @@ export default function BlogsPage() {
       {/* Table */}
       <Table
         columns={columns}
-        data={blogs}
+        data={filteredBlogs}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />

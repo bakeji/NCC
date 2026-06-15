@@ -21,7 +21,7 @@ const COLLECTIONS: { name: string; type: ActivityType; titleField: string }[] = 
   { name: "blogs",   type: "blog",    titleField: "title" },
   { name: "events",  type: "event",   titleField: "title" },
 //   { name: "gallery", type: "gallery", titleField: "title" },
-//   { name: "sermons", type: "sermon",  titleField: "title" },
+{ name: "sermons", type: "sermon",  titleField: "title" },
 ];
 
 // Consider a doc "updated" if updatedAt exists and is meaningfully later than createdAt

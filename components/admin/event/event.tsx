@@ -12,7 +12,7 @@ import DeleteEventModal from './deleteEventModal';
 
 const EventsPage = () => {
 
-  const {events, deleteEvent} = useEvents()
+  const { events, deleteEvent } = useEvents()
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,26 +34,9 @@ const EventsPage = () => {
         </span>
       ),
     },
-    
-    // {
-    //   key: 'status',
-    //   label: 'Status',
-    //   render: (value: string) => (
-    //     <span
-    //       className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${value === 'Published'
-    //           ? 'bg-green-100 text-green-700'
-    //           : value === 'Draft'
-    //             ? 'bg-yellow-100 text-yellow-700'
-    //             : 'bg-red-100 text-red-700'
-    //         }`}
-    //     >
-    //       {value}
-    //     </span>
-    //   ),
-    // },
+
   ];
 
-  console.log(events)
 
   const handleEdit = (event: EventType) => {
     setSelectedEvent(event);
@@ -61,11 +44,19 @@ const EventsPage = () => {
   };
 
   const handleDelete = (event: EventType) => {
-   setEventToDelete(event)
+    setEventToDelete(event)
   };
 
+  const filteredEvents = events.filter((event) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      event.title?.toLowerCase().includes(term) ||
+      event.location?.toLowerCase().includes(term)
+    );
+  });
 
- 
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -95,7 +86,7 @@ const EventsPage = () => {
       {/* Table */}
       <Table
         columns={columns}
-        data={events}
+        data={filteredEvents}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />
@@ -110,11 +101,11 @@ const EventsPage = () => {
         title={selectedEvent ? 'Edit Event' : 'Create Event'}
         size="lg"
       >
-     
-        <EventForm 
-        key={selectedEvent?.id?? 'new'}
-        initialData={selectedEvent}
-          onSuccess = {()=>{
+
+        <EventForm
+          key={selectedEvent?.id ?? 'new'}
+          initialData={selectedEvent}
+          onSuccess={() => {
             setIsModalOpen(false)
             setSelectedEvent(null)
 
@@ -124,7 +115,7 @@ const EventsPage = () => {
 
       </Modal>
 
-      <DeleteEventModal 
+      <DeleteEventModal
         event={eventToDelete}
         isOpen={!!eventToDelete}
         onClose={() => setEventToDelete(null)}

@@ -2,13 +2,13 @@
 
 import React, { useState } from 'react';
 import { Search, Filter, Headphones } from 'lucide-react';
-import PageHeader from '../pageHeader';
-import Table from '../table';
-import Modal from '../modal';
-import Input from '../input';
-import Select from '../select';
-import FileUpload from '../fileUpload';
-import Textarea from '../textarea';
+import PageHeader from './pageHeader';
+import Table from './table';
+import Modal from './modal';
+import Input from './input';
+import Select from './select';
+import FileUpload from './fileUpload';
+import Textarea from './textarea';
 
 interface Audio {
   id: string;
@@ -96,8 +96,8 @@ const AudioPage = () => {
       render: (value: string) => (
         <span
           className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${value === 'Published'
-              ? 'bg-green-100 text-green-700'
-              : 'bg-yellow-100 text-yellow-700'
+            ? 'bg-green-100 text-green-700'
+            : 'bg-yellow-100 text-yellow-700'
             }`}
         >
           {value}

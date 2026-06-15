@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { AuthProvider, useAuth } from '@/lib/authContext';
 
+
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
@@ -26,6 +27,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const pathname = usePathname();
+  const {logout} =useAuth()
+
 
   const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -33,7 +36,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     { name: 'Events', href: '/admin/event', icon: Calendar },
     { name: 'Sermons', href: '/admin/sermons', icon: Video },
     { name: 'Audio Messages', href: '/admin/audio', icon: Headphones },
-    { name: 'Members', href: '/admin/members', icon: Users },
+    // { name: 'Members', href: '/admin/members', icon: Users },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
   ];
 
@@ -183,7 +186,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                       className="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
                       onClick={() => {
                         setUserMenuOpen(false);
-                        // Add logout logic here
+                       logout()
                       }}
                     >
                       <LogOut className="mr-2 h-4 w-4" />
