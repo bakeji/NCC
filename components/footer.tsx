@@ -1,12 +1,12 @@
 import Image from "next/image"
 export default function Footer(){
 
-       const quickLinks = [
+     const quickLinks = [
         {name:'Home', link:'/'},
         {name:'About Us', link:'/aboutUs'},
-        {name:'Listen', link:'/listen'},
-        {name:'Connect', link:'/connect'},
-        {name:'Resources', link:'/resources'},
+        {name:'Prayer Request', link:'/prayer'},
+        {name:'Events', link:'/events'},
+        {name:'Blog', link:'/blog'},
     ]
        
     return(

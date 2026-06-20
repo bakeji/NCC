@@ -2,6 +2,7 @@ import BlogHero from "@/components/blogs/blogHero";
 import BlogPage from "@/components/blogs/blogPage";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import Subscribe from "@/components/Home/subscribe";
 
 export default function Blogs() {
     return (
@@ -16,6 +17,7 @@ export default function Blogs() {
                 </div>
             </div>
             <BlogPage />
+            <Subscribe />
             <Footer />
         </>
     )

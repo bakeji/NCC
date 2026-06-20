@@ -200,11 +200,11 @@ export default function PrayerRequestPage() {
       </section>
 
       {/* Scripture banner */}
-      <section className="bg-[#0A1F44] py-12 text-center px-6">
+      <section className=" bg-[#FAFAFA] py-12 text-center px-6">
         <p className="text-[#C9A84C] text-lg font-medium italic max-w-2xl mx-auto">
           &ldquo;The effective, fervent prayer of a righteous man avails much.&rdquo;
         </p>
-        <p className="text-blue-300 text-sm mt-2">James 5:16</p>
+        <p className="text-[#0A1F44] text-sm mt-2">James 5:16</p>
       </section>
     </main>
   );

@@ -179,40 +179,6 @@ export default function BlogPage() {
                 )}
             </div>
 
-            {/* ── Subscribe Strip ───────────────────────────────── */}
-            <section className="border-t border-gray-100 bg-gray-50">
-                <div className="max-w-2xl mx-auto px-6 py-20 text-center">
-                    <span
-                        className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold px-3 py-1 rounded-full mb-5"
-                        style={{ backgroundColor: '#02066F', color: '#fff' }}
-                    >
-                        Stay Connected
-                    </span>
-                    <h2
-                        className="hero-font mb-3"
-                        style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', color: '#02066F' }}
-                    >
-                        Never Miss a Word
-                    </h2>
-                    <p className="font-primary text-gray-500 mb-10 text-sm">
-                        Get our latest devotionals and church updates straight to your inbox.
-                    </p>
-                    <div className="flex gap-3 max-sm:flex-col">
-                        <input
-                            type="email"
-                            placeholder="Your email address"
-                            className="flex-1 px-5 py-3.5 rounded-full font-primary text-gray-700 bg-white border border-gray-200 focus:outline-none focus:border-[#02066F] placeholder-gray-400 text-sm"
-                        />
-                        <button
-                            className="px-7 py-3.5 rounded-full font-bold text-sm whitespace-nowrap transition-all duration-200 hover:opacity-90 cursor-pointer"
-                            style={{ backgroundColor: '#E90000', color: '#fff' }}
-                        >
-                            Subscribe
-                        </button>
-                    </div>
-                </div>
-            </section>
-
         </main>
     )
 }

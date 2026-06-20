@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/hooks/useDates";
 import { useEvents } from "@/lib/hooks/useEvents";
 import { useEffect, useState } from "react";
 import Spinner from "../spinner";
+import Subscribe from "../Home/subscribe";
 
 export default function Events() {
   const [activeTab, setActiveTab] = useState("All Events");
@@ -239,7 +240,7 @@ const nextEvent = events
       </section>
 
       {/* Subscribe */}
-      <section className="bg-[#0A1F44] py-24 px-6 text-center">
+      {/* <section className="bg-[#0A1F44] py-24 px-6 text-center">
         <h2 className="text-5xl text-white font-bold">
           Never Miss An Event
         </h2>
@@ -259,7 +260,9 @@ const nextEvent = events
             Subscribe
           </button>
         </div>
-      </section>
+      </section> */}
+
+      <Subscribe />
     </main>
   );
 }

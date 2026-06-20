@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
+import Subscribe from "../Home/subscribe";
 
 const contactSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
@@ -331,9 +332,9 @@ export default function ContactPage() {
       </section>
 
       {/* Map placeholder */}
-      <section className="bg-[#0A1F44] py-12 text-center px-6">
+      <section className="bg-[#FAFAFA] py-12 text-center px-6">
         <p className="text-[#C9A84C] text-sm font-semibold uppercase tracking-widest mb-2">Find Us</p>
-        <p className="text-blue-100 text-base">
+        <p className="text-[#0A1F44] text-base">
           New Covenant Church Ifako, Lagos, Nigeria
         </p>
         <a

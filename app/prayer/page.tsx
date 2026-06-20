@@ -1,3 +1,4 @@
+import Footer from "@/components/footer";
 import Header from "@/components/header";
 import HeroSection from "@/components/prayer/herosection";
 import PrayerRequestPage from "@/components/prayer/prayerPage";
@@ -20,6 +21,7 @@ export default function PrayerPage(){
             </section>
 
             <PrayerRequestPage />
+            <Footer />
         </div>
     )
 }
