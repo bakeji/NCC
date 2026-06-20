@@ -47,7 +47,7 @@ export default function BlogDetailPage({
             ─────────────────────────────────────────────────── */}
             <section className="relative h-[52vh] min-h-[340px] max-h-[520px] overflow-hidden">
                 <Image
-                    src={post.image}
+                    src="/home/conf.png"
                     alt={post.title}
                     fill
                     className="object-cover"
@@ -201,7 +201,7 @@ export default function BlogDetailPage({
                                 >
                                     <div className="relative h-44 overflow-hidden">
                                         <Image
-                                            src={rpost.image}
+                                            src="/home/conf.png"
                                             alt={rpost.title}
                                             fill
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"

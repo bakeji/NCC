@@ -1,51 +1,43 @@
-import Image from "next/image";
+"use client"
+import { fadeUp, useMounted } from "@/lib/hooks/useMounted"
 
-export default function HeroSection(){
-    return(
-        <section className="bg-[#0A1F44] px-6 lg:px-20 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="uppercase tracking-[0.2em] text-[#D4A845] text-xs font-bold">
-              Community & Worship
-            </p>
-
-            <h1 className="text-5xl lg:text-6xl font-bold text-white mt-4">
-              Events at NCC Ifako
-            </h1>
-
-            <p className="text-slate-300 mt-6 max-w-xl">
-              Gather with us for worship, fellowship and growth.
-              There's always something happening at New Covenant Church.
-            </p>
-          </div>
-
-          <div className="hidden lg:flex gap-4">
-            <div className="flex-1 bg-white/10 bg-center bg-cover bg-no-repeat border border-white/20 rounded-t-xl p-6 h-56 flex items-end"
-            
-            style={{ backgroundImage: "url('/events/event 1.jpg')" }}  >
-                {/* <Image src='/events/event 1.jpg'  /> */}
-              {/* <h3 className="text-white">
-                Sunday Celebration Service
-              </h3> */}
-            </div>
-
-            <div className="flex-1 bg-white/10 bg-center bg-cover bg-no-repeat border border-white/20 rounded-t-xl p-6 h-72 flex items-end"
-            style={{ backgroundImage: "url('/events/event2.jpg')" }}  >
-            
-              {/* <h3 className="text-white">
-                Annual Youth Summit
-              </h3> */}
-            </div>
-
-            <div className="flex-1 bg-red-700/20 border bg-center bg-cover bg-no-repeat border-white/20  rounded-t-xl p-6 h-80 flex items-end"
-            style={{ backgroundImage: "url('/events/event3.jpg')" }}  >
-            
-              {/* <h3 className="text-white"> */}
-                {/* Night of Worship
-              </h3> */}
-            </div>
-          </div>
+export default function HeroSection() {
+  const mounted = useMounted()
+  return (
+    <section className="px-6 lg:px-20 pt-36 pb-16 md:pt-40 md:pb-20">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+ 
+        {/* Text */}
+        <div>
+          <p className={`uppercase tracking-[0.2em] text-[#C9A84C] text-xs font-bold ${fadeUp(mounted)}`}>
+            Community &amp; Worship
+          </p>
+          <h1 className={`text-[clamp(2.4rem,5.5vw,4rem)] font-bold text-white mt-3 leading-tight ${fadeUp(mounted, 120)}`}>
+            Events at
+            <br />
+            NCC Ifako
+          </h1>
+          <p className={`text-white/65 mt-5 text-base md:text-lg leading-relaxed max-w-md ${fadeUp(mounted, 220)}`}>
+            Gather with us for worship, fellowship, and growth. There&apos;s
+            always something happening at New Covenant Church.
+          </p>
         </div>
-      </section>
-    )
+ 
+        {/* Image collage — desktop only */}
+        <div className={`hidden lg:flex gap-3 items-end ${fadeUp(mounted, 300)}`}>
+          {[
+            { src: '/events/event 1.jpg', h: 'h-52' },
+            { src: '/events/event2.jpg',  h: 'h-64' },
+            { src: '/events/event3.jpg',  h: 'h-72' },
+          ].map(({ src, h }) => (
+            <div
+              key={src}
+              className={`flex-1 ${h} rounded-xl border border-white/15 bg-white/10 bg-center bg-cover bg-no-repeat transition-transform duration-300 hover:-translate-y-1`}
+              style={{ backgroundImage: `url('${src}')` }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

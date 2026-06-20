@@ -6,7 +6,7 @@ import { z } from "zod";
 import { useState } from "react";
 
 const contactSchema = z.object({
-  fullName: z.string().min(2, "Please enter your full name"),
+  name: z.string().min(2, "Please enter your full name"),
   email: z.email("Enter a valid email address"),
   phone: z.string().optional(),
   subject: z.string( "Please select a subject"),
@@ -116,7 +116,7 @@ export default function ContactPage() {
             <ul className="space-y-4">
               {contactDetails.map((item) => (
                 <li key={item.label} className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-[#02066F]">
+                  <div className="shrink-0 w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-[#02066F]">
                     {item.icon}
                   </div>
                   <div>
@@ -236,14 +236,14 @@ export default function ContactPage() {
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
-                    {...register("fullName")}
+                    {...register("name")}
                     placeholder="Your name"
                     className={`w-full px-4 py-3 border rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#02066F] transition ${
-                      errors.fullName ? "border-red-400 bg-red-50" : "border-gray-200 bg-gray-50"
+                      errors.name ? "border-red-400 bg-red-50" : "border-gray-200 bg-gray-50"
                     }`}
                   />
-                  {errors.fullName && (
-                    <p className="text-red-500 text-sm mt-1">{errors.fullName.message}</p>
+                  {errors.name && (
+                    <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
                   )}
                 </div>
                 <div>
