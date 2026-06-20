@@ -49,9 +49,9 @@ export default function Footer(){
                 <div className="flex flex-col gap-3 " >
                     <h1  className="font-family-figtree font-bold text-[20px]"  >Follow Us</h1>
                     <div className="flex gap-3">
-                        <a href="#">  <Image width={46} height={46} src="/home/fb.png" alt="facebook" /></a>
-                        <a href="#">   <Image width={46} height={46} src="/home/instagram.png" alt="instagram" /> </a>
-                        <a href="#">   <Image width={46} height={46} src="/home/yt.png" alt="youtube" /> </a>
+                        <a href="https://web.facebook.com/NCCIfako">  <Image width={46} height={46} src="/home/fb.png" alt="facebook" /></a>
+                        <a href="https://www.instagram.com/nccifako/">   <Image width={46} height={46} src="/home/instagram.png" alt="instagram" /> </a>
+                        <a href="https://www.youtube.com/@nccifakochurch">   <Image width={46} height={46} src="/home/yt.png" alt="youtube" /> </a>
                     </div>
                     <p className="font-normal font-family-figtree text-[14px]  ">Stay connected with our community and never miss an update.</p>
                 </div>

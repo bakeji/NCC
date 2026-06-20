@@ -35,7 +35,7 @@ export default function Events(){
             </div>
 
 
-           <div className="flex items-center justify-center mt-8 " >
+           <div className="flex items-center text-center justify-center mt-8 " >
              <Link href='/events' className="text-white py-2.5 px-[6]  border-white border-[0.5px] rounded-lg heading-primary max-md:w-[90%] " >Learn More</Link>
            </div>
         </div>
