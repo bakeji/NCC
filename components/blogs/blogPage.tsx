@@ -127,7 +127,7 @@ export default function BlogPage() {
                             >
                                 <div className="relative h-48 overflow-hidden">
                                     <Image
-                                        src={post.image}
+                                        src="/home/conf.png"
                                         alt={post.title}
                                         fill
                                         className="object-cover group-hover:scale-105 transition-transform duration-500"
