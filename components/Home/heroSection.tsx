@@ -134,7 +134,7 @@ export default function HeroSection() {
         </div>
 
         {/* Bottom fade into page content */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#02066F]/30 to-transparent" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t from-[#02066F]/30 to-transparent" />
       </section>
 
       {/* ── Not Live Modal ── */}

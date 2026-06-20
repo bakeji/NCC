@@ -49,12 +49,12 @@ export default function Header() {
             : 'bg-transparent'
         }`}
       >
-        {/* Logo — bigger, with hover lift */}
-        <Link href="/" className="flex-shrink-0 transition-transform duration-200 hover:scale-105">
+      
+        <Link href="/" className="shrink-0 transition-transform duration-200 hover:scale-105">
           <Image
-            src='/Logo.png'
-            width={56}
-            height={56}
+            src='/Logo.svg'
+            width={112}
+            height={112}
             alt="New Covenant Church Ifako"
             className="w-12 h-12 md:w-14 md:h-14 object-contain"
           />

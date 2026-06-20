@@ -23,7 +23,7 @@ export default function LatestMessage() {
       <div className="mt-12 flex gap-8 items-center max-lg:flex-col">
         
         {/* Spotify Embed */}
-        <div className="w-full max-w-[488px]">
+        <div className="w-full max-w-122">
           <iframe
             style={{ borderRadius: "12px" }}
             src={latestSermon?.audioUrl}

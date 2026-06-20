@@ -137,7 +137,7 @@ export default function PrayerRequestPage() {
                 {categories.map((cat) => (
                   <label
                     key={cat.value}
-                    className="flex items-center gap-2 cursor-pointer border border-gray-200 rounded-lg px-3 py-2.5 hover:border-[#02066F] hover:bg-blue-50 transition has-[:checked]:border-[#02066F] has-[:checked]:bg-blue-50"
+                    className="flex items-center gap-2 cursor-pointer border border-gray-200 rounded-lg px-3 py-2.5 hover:border-[#02066F] hover:bg-blue-50 transition has-checked:border-[#02066F] has-checked:bg-blue-50"
                   >
                     <input
                       type="radio"

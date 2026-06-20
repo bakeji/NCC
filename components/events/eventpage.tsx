@@ -156,7 +156,7 @@ const nextEvent = events
       {/* Featured Event */}
       <section className="px-6 lg:px-20 py-16">
         <div className="grid lg:grid-cols-2 rounded-2xl overflow-hidden border">
-          <div className="bg-gradient-to-br from-[#132a5c] to-[#0A1F44] min-h-[320px] bg-no-repeat bg-center bg-cover  flex items-center justify-center text-7xl"
+          <div className="bg-linear-to-br from-[#132a5c] to-[#0A1F44] min-h-80 bg-no-repeat bg-center bg-cover  flex items-center justify-center text-7xl"
           style={{ backgroundImage: `url(${events[0].banner})` }}
           >
         
@@ -201,7 +201,7 @@ const nextEvent = events
               className="border rounded-xl overflow-hidden hover:shadow-lg transition"
             >
               <div
-                className={`h-120 bg-gradient-to-br bg-cover bg-center bg-no-repeat  flex items-center justify-center text-5xl`}
+                className={`h-120 bg-linear-to-br bg-cover bg-center bg-no-repeat  flex items-center justify-center text-5xl`}
                 style={{ backgroundImage: `url(${event.banner})` }}
               >
                 
