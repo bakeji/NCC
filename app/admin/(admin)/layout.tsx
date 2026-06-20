@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { AuthProvider, useAuth } from '@/lib/authContext';
 import UserMenu from '@/components/admin/userMenu';
+import LogOutBtn from '@/components/admin/logout';
 
 
 interface DashboardLayoutProps {
@@ -179,16 +180,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                     >
                       Settings
                     </Link>
-                    <button
-                      className="flex w-full items-center px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
-                      onClick={() => {
-                        setUserMenuOpen(false);
-                       logout()
-                      }}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Sign out
-                    </button>
+                   <LogOutBtn />
                   </div>
                 )}
               </div>

@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { User, Mail, Lock, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-// ---------- reusable field ----------
+// ---------- reusable field -
 
 function Field({
   label,
@@ -193,15 +193,16 @@ export default function SettingsPage() {
   }
 
   async function handleSignOut() {
-    setSignOutLoading(true);
-    try {
-      await logout();
-      router.push('/admin/login');
-    } catch (err) {
-      toast.error(`Error signing out: ${(err as Error).message}`);
-      setSignOutLoading(false);
-    }
+  setSignOutLoading(true);
+  try {
+    await logout();
+  } catch (err) {
+    toast.error(`Error signing out: ${(err as Error).message}`);
+  } finally {
+    setSignOutLoading(false);
+    router.push("/admin/login")
   }
+}
 
   // ---------- render ----------
 
