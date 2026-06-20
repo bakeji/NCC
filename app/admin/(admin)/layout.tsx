@@ -17,6 +17,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { AuthProvider, useAuth } from '@/lib/authContext';
+import UserMenu from '@/components/admin/userMenu';
 
 
 interface DashboardLayoutProps {
@@ -46,8 +47,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     }
     return pathname?.startsWith(href);
   };
-
-    const {user} = useAuth()
+ 
+  function clickUser(){
+    setUserMenuOpen(!userMenuOpen)
+  }
   return (
     <AuthProvider>
     <div className="min-h-screen bg-gray-50">
@@ -155,16 +158,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             <div className="ml-4 flex items-center">
               {/* User menu */}
               <div className="relative">
-                <button
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                >
-                  <div className="h-8 w-8 rounded-full bg-purple-600 flex items-center justify-center text-white font-semibold">
-                    {user?.email? user.email[0]: 'A'}
-                  </div>
-                  <span className="hidden sm:block">{user?.email}</span>
-                  <ChevronDown className="h-4 w-4" />
-                </button>
+                <UserMenu 
+                clickUser={clickUser}
+                
+                />
 
                 {userMenuOpen && (
                   <div className="absolute right-0 mt-2 w-48 rounded-lg bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5">

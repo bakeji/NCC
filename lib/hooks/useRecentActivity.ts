@@ -4,7 +4,7 @@ import { db } from "../firebase.config";
 
 
 
-export type ActivityType = "blog" | "event" | "gallery" | "sermon";
+export type ActivityType = "blog" | "event" | "audio" | "sermon";
 export type ActivityAction = "created" | "updated";
 
 export interface ActivityItem {
@@ -20,7 +20,7 @@ export interface ActivityItem {
 const COLLECTIONS: { name: string; type: ActivityType; titleField: string }[] = [
   { name: "blogs",   type: "blog",    titleField: "title" },
   { name: "events",  type: "event",   titleField: "title" },
-//   { name: "gallery", type: "gallery", titleField: "title" },
+{ name: "audios",    type: "audio", titleField: "title" },
 { name: "sermons", type: "sermon",  titleField: "title" },
 ];
 

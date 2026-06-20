@@ -1,4 +1,4 @@
-import AudioPage from "@/components/admin/audioPage";
+import AudioPage from "@/components/admin/audio/audioPage";
 import DashboardLayout from "@/app/admin/(admin)/layout";
 
 export default function Audio() {

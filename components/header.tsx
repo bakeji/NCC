@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X } from 'lucide-react'
+import Link from 'next/link'
 
 export default function Header(){
     const [isOpen, setIsOpen] = useState(false)
@@ -10,9 +11,9 @@ export default function Header(){
     const navs = [
         {name:'Home', link:'/'},
         {name:'About Us', link:'/aboutUs'},
-        {name:'Listen', link:'/listen'},
-        {name:'Programs', link:'/programs'},
-        {name:'blog', link:'/blog'},
+        {name:'Prayer Request', link:'/prayer'},
+        {name:'Events', link:'/events'},
+        {name:'Blog', link:'/blog'},
     ]
 
     const pathName = usePathname()
@@ -34,16 +35,16 @@ export default function Header(){
                 <ul className="flex items-center gap-8  max-lg:gap-4">
                     {navs.map((nav, id)=>(
                     <li key={id}>
-                        <a className={`hover:text-[#02066F] heading-primary ${pathName === nav.link ? 'text-[#02066F]' : pathName==='/listen'? 'text-[#1E1E1ECC]': 'text-white'}`} href={nav.link}>{nav.name}</a>
+                        <a className={`hover:text-[#C9A84C] heading-primary ${pathName === nav.link ? 'text-[#C9A84C]' : pathName==='/listen'? 'text-[#1E1E1ECC]': 'text-white'}`} href={nav.link}>{nav.name}</a>
                     </li>
                     ))}
                 </ul>
             </nav>
 
             {/* Desktop Contact Button */}
-            <button className={`max-md:hidden py-2.5 max-lg:py-1.5 px-3 rounded-lg cursor-pointer heading-primary ${pathName==='/listen'?'bg-[#02066F] text-white': 'bg-white text-black hover:bg-[#02066F] hover:text-white'}`}>
+            <Link href='/contact-us' className={`max-md:hidden py-2.5 max-lg:py-1.5 px-3 rounded-lg cursor-pointer heading-primary ${pathName==='/listen'?'bg-[#02066F] text-white': 'bg-white text-black hover:bg-[#02066F] hover:text-white'}`}>
                 Contact Us
-            </button>
+            </Link>
 
             {/* Mobile Menu Toggle */}
 
@@ -101,9 +102,9 @@ export default function Header(){
 
                     {/* Mobile Contact Button */}
                     <div className="mt-8">
-                        <button className="w-full py-2.5 px-3 rounded-lg cursor-pointer heading-primary bg-[#02066F] text-white hover:bg-[#01054d] transition-colors">
+                        <Link href='/contact-us' className="w-full py-2.5 px-3 rounded-lg cursor-pointer heading-primary bg-[#02066F] text-white hover:bg-[#01054d] transition-colors">
                             Contact Us
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </nav>

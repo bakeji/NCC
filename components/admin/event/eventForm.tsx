@@ -164,13 +164,14 @@ export default function EventForm({ initialData, onSuccess }: EventFormProps) {
 
   // ---------- constants ----------
 
-  const eventTypes = [
+  const eventTypes = [ 
     { value: "service",       label: "Church Service" },
-    { value: "conference",    label: "Conference" },
     { value: "fellowship",    label: "Fellowship" },
     { value: "prayer",        label: "Prayer Meeting" },
+    {value:"teaching",        label:'Teaching'},
+    {value:"worship",         label:'Worship'},
     { value: "outreach",      label: "Outreach" },
-    { value: "youth program", label: "Youth Program" },
+    { value: "youth", label: "Youth Program" },
   ];
 
   // ---------- render ----------
