@@ -1,11 +1,11 @@
 import Image from "next/image"
 export default function Media(){
     const members= [
-        {id:1, img: '/home/member1.png'},
-        {id:2, img: '/home/member2.png'},
+        {id:1, img: '/ncc/pic16.jpg'},
+        {id:2, img: '/ncc/pic9.jpg'},
         {id:3, img: '/home/member3.png'},
-        {id:4, img: '/home/member4.png'},
-        {id:5, img: '/home/member5.png'},
+        {id:5, img: '/ncc/pic5.jpg'},
+        {id:4, img: '/ncc/pic12.jpg'},
         {id:6, img: '/home/member6.png'},
     ]
     return(
@@ -24,8 +24,13 @@ export default function Media(){
 
             <div className="grid grid-cols-3 gap-5 mt-8 max-lg:grid-cols-2 max-md:grid-cols-1 " >
                 {members.map((member)=>(
-                <div className=" w-full h-102 relative object-center " key={member.id} >
-                      <Image fill className="object-fill" src={member.img} alt="members" />
+                <div className="w-full h-102 relative" key={member.id}>
+                    <Image
+                        fill
+                        className="object-cover object-center rounded-2xl"
+                        src={member.img}
+                        alt="members"
+                    />
                 </div>
                 ))}
 

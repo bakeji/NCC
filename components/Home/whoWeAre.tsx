@@ -13,7 +13,7 @@ export default function WhoWeAre(){
                </div>
             </div>
             <div className="relative w-[50%] h-168.5 max-lg:w-full ">
-                <Image fill className="object-fill object-center " 
+                <Image fill className="object-cover rounded-lg  object-center " 
                  src="/home/GO.png" alt="Rev & Mrs Jinadu" />
             </div>
         </section>
