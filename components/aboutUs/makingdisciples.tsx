@@ -4,12 +4,18 @@ import { useRef, useState } from "react"
 
 export default function MakingDisciples(){
     const ImageCarousel = [
-        {id:1, img: '/aboutus/img1.png'},
-        {id:2, img: '/aboutus/img2.png'},
-        {id:3, img: '/aboutus/img3.png'},
-        {id:4, img: '/aboutus/img1.png'},
-        {id:5, img: '/aboutus/img2.png'},
-        {id:6, img: '/aboutus/img3.png'},
+        {id:1, img: '/ncc/pic26.jpg'},
+        {id:2, img: '/ncc/pic21.jpg'},
+        {id:3, img: '/ncc/pic27.jpg'},
+        {id:4, img: '/ncc/pic25.jpg'},
+        {id:5, img: '/ncc/pic10.jpg'},
+        {id:6, img: '/ncc/pic3.jpg'},
+        {id:7, img: '/ncc/pic4.jpg'},
+        {id:8, img: '/ncc/pic22.jpg'},
+        {id:9, img: '/ncc/pic28.jpg'},
+        {id:10, img: '/ncc/pic15.jpg'},
+        {id:11, img: '/ncc/pic20.jpg'},
+        {id:12, img: '/ncc/pic11.jpg'},
     ]
   const scrollRef = useRef<HTMLDivElement>(null)
 

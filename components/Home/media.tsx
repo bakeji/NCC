@@ -1,12 +1,13 @@
 import Image from "next/image"
 export default function Media(){
     const members= [
-        {id:1, img: '/ncc/pic16.jpg'},
-        {id:2, img: '/ncc/pic9.jpg'},
+        {id:1, img: '/ncc/pic9.jpg'},
+        {id:2, img: '/ncc/pic16.jpg'},
         {id:3, img: '/home/member3.png'},
+         {id:6, img: '/home/member6.png'},
         {id:5, img: '/ncc/pic5.jpg'},
         {id:4, img: '/ncc/pic12.jpg'},
-        {id:6, img: '/home/member6.png'},
+       
     ]
     return(
         <div className="p-10 max-md:p-4">
