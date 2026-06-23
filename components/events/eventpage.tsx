@@ -157,7 +157,7 @@ const nextEvent = events
       <section className="px-6 lg:px-20 py-16">
         <div className="grid lg:grid-cols-2 rounded-2xl overflow-hidden border">
           <div className="bg-linear-to-br from-[#132a5c] to-[#0A1F44] min-h-80 bg-no-repeat bg-center bg-cover  flex items-center justify-center text-7xl"
-          style={{ backgroundImage: `url(${events[0].banner})` }}
+          style={{ backgroundImage: `url(${nextEvent.banner})` }}
           >
         
           </div>
