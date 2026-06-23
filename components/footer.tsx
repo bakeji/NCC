@@ -33,7 +33,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Image width={24} height={24} src="/home/mail.png" alt="mail" className="shrink-0" />
-                <p className="heading-primary">info@newcovenantng.org</p>
+                <p className="heading-primary">nccifako@gmail.com</p>
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import ContactPage from "@/components/contact/contactForm";
+import ContactPage from "@/components/contact/contactPage";
 import HeroSection from "@/components/contact/herosection";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
