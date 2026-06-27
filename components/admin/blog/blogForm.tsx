@@ -25,6 +25,8 @@ const blogSchema = z.object({
   author:   z.string().min(1, 'Author is required'),
   category: z.string().min(1, 'Category is required'),
   image:    z.instanceof(File).optional(),
+  authorRole: z.string().min(2, "please enter your role or what you do"),
+  bio: z.string().min(1, 'bio is required').max(100, 'bio must be less than 100 characters'),
   excerpt:  z.string().max(200, 'Excerpt must be less than 200 characters').optional(),
   content:  z.string().min(1, 'Content is required'),
 });
@@ -56,6 +58,8 @@ export default function BlogForm({ initialData, onSuccess }: BlogFormProps) {
           title:    initialData.title,
           author:   initialData.author,
           category: initialData.category,
+          bio: initialData.bio,
+          authorRole:initialData.authorRole,
           excerpt:  initialData.excerpt ?? '',
           content:  initialData.content,
           // image intentionally omitted — it's a stored URL, not a File
@@ -69,6 +73,8 @@ export default function BlogForm({ initialData, onSuccess }: BlogFormProps) {
         title:    initialData.title,
         author:   initialData.author,
         category: initialData.category,
+        bio: initialData.bio,
+        authorRole:initialData.authorRole,
         excerpt:  initialData.excerpt ?? '',
         content:  initialData.content,
       });
@@ -125,6 +131,8 @@ export default function BlogForm({ initialData, onSuccess }: BlogFormProps) {
         author:   data.author,
         category: data.category,
         image:    imageUrl,
+        authorRole : data.authorRole,
+        bio: data.bio,
         excerpt:  data.excerpt ?? '',
         content:  data.content,
       };
@@ -188,6 +196,38 @@ export default function BlogForm({ initialData, onSuccess }: BlogFormProps) {
           {...register('author')}
         />
         {errors.author && <p className="mt-1 text-sm text-red-600">{errors.author.message}</p>}
+      </div>
+
+         <div className="w-full">
+        <label htmlFor="author" className="block text-sm font-medium text-gray-700 mb-1">
+          Author's role <span className="text-red-500 ml-1">*</span>
+        </label>
+        <input
+          id="authorRole"
+          type="text"
+          placeholder="e.g: doctor, pastor, teacher"
+          className={`block w-full rounded-lg border ${
+            errors.author ? 'border-red-300' : 'border-gray-300'
+          } px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors`}
+          {...register('authorRole')}
+        />
+        {errors.authorRole && <p className="mt-1 text-sm text-red-600">{errors.authorRole.message}</p>}
+      </div>
+
+         <div className="w-full">
+        <label htmlFor="author" className="block text-sm font-medium text-gray-700 mb-1">
+          Author's bio <span className="text-red-500 ml-1">*</span>
+        </label>
+        <input
+          id="bio"
+          type="text"
+          placeholder="a senior pastor in new covenant church"
+          className={`block w-full rounded-lg border ${
+            errors.author ? 'border-red-300' : 'border-gray-300'
+          } px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-colors`}
+          {...register('bio')}
+        />
+        {errors.bio && <p className="mt-1 text-sm text-red-600">{errors.bio.message}</p>}
       </div>
 
       {/* Category */}

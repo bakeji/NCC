@@ -23,7 +23,9 @@ export interface Blog {
     title: string
     author: string
     category: string
-    image?: string // Cloudinary URL
+    image?: string // 
+    authorRole: string,
+    bio: string
     excerpt?: string
     content?: string
     created?: Timestamp
