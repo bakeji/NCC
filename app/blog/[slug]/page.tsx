@@ -4,7 +4,9 @@ import { use } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { blogs } from '../blogData'
+import { useBlogs } from '@/lib/hooks/useblogs'
+import { formatDate } from '@/lib/hooks/useDates'
+
 
 export default function BlogDetailPage({
     params,
@@ -13,9 +15,12 @@ export default function BlogDetailPage({
 }) {
     const { slug } = use(params)
 
-    const post = blogs.find((b) => b.slug === slug)
+    const {blogs, loading} =useBlogs()
 
-    if (!post) notFound()
+    const post = blogs.find((b) => b.id === slug)
+
+   if (loading) return null               // wait for data
+if (!post) notFound()  
 
     const related = blogs
         .filter((b) => b.id !== post.id && b.category === post.category)
@@ -45,7 +50,7 @@ export default function BlogDetailPage({
                 Full-width image below the transparent header.
                 Header sits on top via z-index — no bg clash.
             ─────────────────────────────────────────────────── */}
-            <section className="relative h-[52vh] min-h-[340px] max-h-[520px] overflow-hidden">
+            <section className="relative h-[52vh] min-h-85 max-h-130 overflow-hidden">
                 <Image
                     src="/home/conf.png"
                     alt={post.title}
@@ -93,20 +98,20 @@ export default function BlogDetailPage({
                 <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap gap-4">
                     <div className="flex items-center gap-3">
                         <div
-                            className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+                            className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
                             style={{ backgroundColor: '#02066F' }}
                         >
                             {post.author.charAt(0)}
                         </div>
                         <div>
                             <p className="font-bold text-sm" style={{ color: '#02066F' }}>{post.author}</p>
-                            <p className="text-gray-400 text-[11px] font-primary">{post.authorRole}</p>
+                            {/* <p className="text-gray-400 text-[11px] font-primary">{post.authorRole}</p> */}
                         </div>
                     </div>
                     <div className="flex items-center gap-3 text-[11px] text-gray-400 font-primary">
-                        <span>{post.date}</span>
+                        {/* <span>{formatDate(post.created)}</span> */}
                         <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
-                        <span>{post.readTime}</span>
+                        {/* <span>{post.readTime}</span> */}
                         <span className="w-1 h-1 rounded-full bg-gray-300 inline-block" />
                         <span
                             className="font-bold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded-full"
@@ -131,14 +136,12 @@ export default function BlogDetailPage({
 
                 {/* Body paragraphs */}
                 <div className="space-y-6">
-                    {post.body.map((para, i) => (
+                    
                         <p
-                            key={i}
                             className="font-primary text-gray-700 leading-[1.95] text-[1.05rem]"
                         >
-                            {para}
+                            {post.content}
                         </p>
-                    ))}
                 </div>
 
                 {/* Section divider */}
@@ -156,17 +159,17 @@ export default function BlogDetailPage({
                 {/* Author bio card */}
                 <div className="rounded-2xl border border-gray-100 p-6 flex items-start gap-5 bg-gray-50">
                     <div
-                        className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
+                        className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shrink-0"
                         style={{ backgroundColor: '#02066F' }}
                     >
                         {post.author.charAt(0)}
                     </div>
                     <div>
                         <p className="font-bold text-base" style={{ color: '#02066F' }}>{post.author}</p>
-                        <p className="text-gray-400 text-xs font-primary mb-2">{post.authorRole}</p>
-                        <p className="text-gray-600 text-sm font-primary leading-relaxed">
+                        {/* <p className="text-gray-400 text-xs font-primary mb-2">{post.authorRole}</p> */}
+                        {/* <p className="text-gray-600 text-sm font-primary leading-relaxed">
                             A devoted teacher and minister at New Covenant Church Ifako, committed to bringing the Word of God to life in practical, everyday terms.
-                        </p>
+                        </p> */}
                     </div>
                 </div>
 
@@ -196,7 +199,7 @@ export default function BlogDetailPage({
                             {relatedPosts.map((rpost) => (
                                 <Link
                                     key={rpost.id}
-                                    href={`/blog/${rpost.slug}`}
+                                    href={`/blog/${rpost.id}`}
                                     className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
                                 >
                                     <div className="relative h-44 overflow-hidden">
@@ -214,9 +217,9 @@ export default function BlogDetailPage({
                                         </span>
                                     </div>
                                     <div className="p-5 flex flex-col flex-1">
-                                        <p className="text-[11px] text-gray-400 font-primary mb-2">
+                                        {/* <p className="text-[11px] text-gray-400 font-primary mb-2">
                                             {rpost.date} · {rpost.readTime}
-                                        </p>
+                                        </p> */}
                                         <h3
                                             className="heading-primary text-sm leading-snug flex-1 group-hover:text-[#E90000] transition-colors"
                                             style={{ color: '#02066F' }}

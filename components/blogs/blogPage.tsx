@@ -2,7 +2,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { blogs } from '@/app/blog/blogData'
+// import { blogs } from '@/app/blog/blogData'
+import { useBlogs } from '@/lib/hooks/useblogs'
 
 const categories = ['All', 'Faith & Devotion', 'Prayer', 'Family', 'Theology', 'Community', 'Bible Study']
 
@@ -17,6 +18,7 @@ const categoryColors: Record<string, string> = {
 
 export default function BlogPage() {
     const [activeCategory, setActiveCategory] = useState('All')
+    const {blogs, loading} = useBlogs()
 
     const filtered = activeCategory === 'All'
         ? blogs
@@ -56,13 +58,13 @@ export default function BlogPage() {
 
                 {/* Featured Post */}
                 {featured && (
-                    <Link href={`/blog/${featured.slug}`} className="group block">
+                    <Link href={`/blog/${featured.id}`} className="group block">
                         <article className="grid md:grid-cols-5 rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 bg-white">
 
                             {/* Image — 3 of 5 cols */}
-                            <div className="relative md:col-span-3 h-64 md:h-auto min-h-[300px] overflow-hidden">
+                            <div className="relative md:col-span-3 h-64 md:h-auto min-h-75 overflow-hidden">
                                 <Image
-                                    src={featured.image}
+                                    src={featured.image || ""}
                                     alt={featured.title}
                                     fill
                                     className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -100,9 +102,9 @@ export default function BlogPage() {
                                         <p className="text-sm font-bold" style={{ color: '#02066F' }}>
                                             {featured.author}
                                         </p>
-                                        <p className="text-[11px] text-gray-400 font-primary mt-0.5">
+                                        {/* <p className="text-[11px] text-gray-400 font-primary mt-0.5">
                                             {featured.date} · {featured.readTime}
-                                        </p>
+                                        </p> */}
                                     </div>
                                     <span
                                         className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 group-hover:gap-3"
@@ -122,7 +124,7 @@ export default function BlogPage() {
                         {rest.map((post) => (
                             <Link
                                 key={post.id}
-                                href={`/blog/${post.slug}`}
+                                href={`/blog/${post.id}`}
                                 className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
                             >
                                 <div className="relative h-48 overflow-hidden">
@@ -144,9 +146,9 @@ export default function BlogPage() {
                                 </div>
 
                                 <div className="p-5 flex flex-col flex-1">
-                                    <p className="text-[11px] text-gray-400 font-primary mb-2 tracking-wide">
+                                    {/* <p className="text-[11px] text-gray-400 font-primary mb-2 tracking-wide">
                                         {post.date} · {post.readTime}
-                                    </p>
+                                    </p> */}
                                     <h3
                                         className="heading-primary text-[0.95rem] leading-snug mb-2 group-hover:text-[#E90000] transition-colors"
                                         style={{ color: '#02066F' }}
