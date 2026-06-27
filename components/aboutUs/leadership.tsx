@@ -51,7 +51,7 @@ export default function Leadership() {
             className="overflow-hidden rounded-2xl bg-[#1E1E1E] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30"
           >
             {/* Image */}
-            <div className="relative aspect-[4/3] w-full">
+            <div className="relative aspect-4/3 w-full">
               <Image
                 src={leader.img}
                 alt={leader.name}
