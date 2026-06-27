@@ -1,38 +1,79 @@
-import Image from "next/image"
+import Image from "next/image";
 
-export default function Leadership(){
-    const LeadershipData = [
-        {id:1, name: "Reverend Paul Jinadu", position: "General Overseer", img: "/aboutus/rev-paul.png"},
-        {id:2, name: "Reverend Abimbola Oladipo", position: "National Overseer", img: "/aboutus/rev-b.png"},
-        {id:3, name: "Reverend Paul Jinadu", position: "General Overseer", img: "/aboutus/rev-paul.png"},
-        {id:4, name: "Reverend Abimbola Oladipo", position: "National Overseer", img: "/aboutus/rev-b.png"},
-        {id:5, name: "Reverend Paul Jinadu", position: "General Overseer", img: "/aboutus/rev-paul.png"},
-        {id:6, name: "Reverend Abimbola Oladipo", position: "National Overseer", img: "/aboutus/rev-b.png"},
-    ]
-    return(
-        <section className="p-10 bg-black max-md:p-5 " >
-            <div className="flex flex-col gap-2  mt-8 ">
-                <h1 className="text-white font-heading text-center max-md:text-2xl!  " >Leadership Structure</h1>
-                <p className="font-secondary text-[#FFFFFFCC] text-center   " >Join us for gatherings that bring our church family together.</p>
+const leadershipData = [
+  {
+    id: 1,
+    name: "Reverend Abimbola & Morinsola Oladipo",
+    position: "National Overseer",
+    img: "/aboutus/pb.jpeg",
+  },
+  {
+    id: 2,
+    name: "Reverend Omotayo & Oyenike Olokede",
+    position: "Reverends",
+    img: "/aboutus/pt.jpeg",
+  },
+  {
+    id: 3,
+    name: "Reverend Yomi Akindele",
+    position: "Reverend",
+    img: "/aboutus/.png",
+  },
+  {
+    id: 4,
+    name: "Reverend Gbenga Adeboye",
+    position: "Reverend",
+    img: "/aboutus/rev.png",
+  },
+];
+
+export default function Leadership() {
+  return (
+    <section className="bg-black px-10 py-20 max-md:px-5">
+      {/* Heading */}
+      <div className="mx-auto mb-14 max-w-2xl text-center">
+        <h2 className="font-heading text-white max-md:text-2xl!">
+          Leadership Structure
+        </h2>
+
+        <p className="mt-3 font-secondary text-[#FFFFFFCC]">
+          Meet the leaders dedicated to shepherding, teaching, and serving our
+          church family.
+        </p>
+      </div>
+
+      {/* Grid */}
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 max-md:grid-cols-1">
+        {leadershipData.map((leader) => (
+          <div
+            key={leader.id}
+            className="overflow-hidden rounded-2xl bg-[#1E1E1E] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30"
+          >
+            {/* Image */}
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src={leader.img}
+                alt={leader.name}
+                fill
+                className="object-cover object-top transition-transform duration-500 hover:scale-105"
+              />
             </div>
 
-            <div className="grid grid-cols-3 mt-10 gap-7 max-lg:grid-cols-2  max-md:grid-cols-1 " >
-                {LeadershipData.map((leader)=>(
-                <div key={leader.id} className="bg-[#1E1E1E] rounded-xl ">
-                    <div className="relative w-full h-93  ">
-                        <Image src={leader.img} alt="Leadership Image" fill className="object-center object-fill" />
-                    </div>
+            {/* Content */}
+            <div className="space-y-2 p-6 text-center">
+              <h3 className="font-heading-secondary text-xl text-white">
+                {leader.name}
+              </h3>
 
-                    <div className="flex flex-col gap-1 p-5 " >
-                        <p className="text-white font-heading-secondary ">{leader.name}</p>
-                        <p className="text-[#FFDD55] font-normal text-[14px] font-family-figtree">{leader.position}</p>
-                
-                    </div>
-
-             
-             </div>
-                ))}
+              {leader.position && (
+                <p className="font-family-figtree text-sm text-[#FFDD55]">
+                  {leader.position}
+                </p>
+              )}
             </div>
-        </section>
-    )
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }

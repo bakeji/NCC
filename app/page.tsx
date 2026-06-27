@@ -18,9 +18,8 @@ export default function Home() {
       <TrackVisit />
       <div className="bg-no-repeat bg-cover   min-h-screen " style={{backgroundImage: "url('/home/bg.png')" }} >
         <Header />
-       <div className=" flex justify-center w-full h-screen items-center " >
-         <HeroSection />
-       </div>
+      <HeroSection />
+       
       </div>
       <Service/>
       <LatestMessage />

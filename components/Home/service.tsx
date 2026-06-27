@@ -9,7 +9,7 @@ const services =[
 ]
 
     return(
-        <section className="flex flex-col justify-center items-center p-10 gap-8 max-md:p-5  " >
+        <section className="flex flex-col justify-center items-center px-10 pt-16 pb-10 gap-8 max-md:px-5 max-md:pt-12 " >
             <div className="flex flex-col items-center justify-center gap-3 text-center" >
                 <h2 className="font-heading " >Our Service Times</h2>
                 <p className="text-[#1E1E1ECC] font-secondary " >Come as you are there’s a place for you here, to worship, connect, and be renewed.</p>
