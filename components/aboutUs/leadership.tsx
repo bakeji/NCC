@@ -3,27 +3,28 @@ import Image from "next/image";
 const leadershipData = [
   {
     id: 1,
-    name: "Reverend Abimbola & Morinsola Oladipo",
-    position: "National Overseer",
+    name: "Rev. Abimbola &  Rev. Morinsola Oladipo",
+    position: "",
     img: "/aboutus/pb.jpeg",
   },
+
   {
     id: 2,
-    name: "Reverend Omotayo & Oyenike Olokede",
-    position: "Reverends",
-    img: "/aboutus/pt.jpeg",
+    name: "Rev. Yomi  & Mrs. Emmah Akindele",
+    position: "",
+    img: "/aboutus/pa.jpeg",
   },
   {
     id: 3,
-    name: "Reverend Yomi Akindele",
-    position: "Reverend",
-    img: "/aboutus/.png",
+    name: "Rev. Gbenga & Mrs. Ronke Adeboye",
+    position: "",
+    img: "/aboutus/pd.jpeg",
   },
-  {
+    {
     id: 4,
-    name: "Reverend Gbenga Adeboye",
-    position: "Reverend",
-    img: "/aboutus/rev.png",
+    name: "Rev. Omotayo & Rev. Oyenike Olokede",
+    position: "",
+    img: "/aboutus/pt.jpeg",
   },
 ];
 

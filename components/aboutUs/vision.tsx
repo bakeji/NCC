@@ -4,7 +4,7 @@ export default function Vision(){
         <section className="p-10 bg-[#FAFAFA] max-md:p-5 " >
             <div className="flex justify-center items-center gap-10 max-lg:flex-col  ">
                 <div className="relative h-130  w-[46%] max-lg:w-full" >
-                    <Image src='/aboutus/img4.png' alt="vision" fill className="object-fill object-center " />
+                    <Image src='/aboutus/img4.png' alt="vision" fill className="object-cover object-center " />
                 </div>
 
                 <div className="w-[46%] flex flex-col gap-5 max-lg:w-full " >
@@ -18,7 +18,7 @@ export default function Vision(){
 
               <div className="flex justify-center items-center gap-10 flex-row-reverse mt-10 max-lg:flex-col  ">
                 <div className="relative h-130  w-[46%] max-lg:w-full " >
-                    <Image src='/aboutus/img5.png' alt="vision" fill className="object-fill object-center " />
+                    <Image src='/aboutus/img5.png' alt="vision" fill className="object-cover object-center " />
                 </div>
 
                 <div className="w-[46%] flex flex-col gap-5 max-lg:w-full ">
