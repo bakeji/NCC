@@ -18,21 +18,37 @@ export default function Events(){
 
             {loading &&   <Spinner text="loading events..." />}
 
-            <div className=" grid grid-cols-3  mx-auto items-center gap-5  w-[95%] max-lg:grid-cols-2 max-md:grid-cols-1  " >
-                {events.slice(0, 6).map((event)=>(
-                <div key={event.id} className=" rounded-xl bg-[#1E1E1E] " >
-                    <div className="w-full h-54 relative ">
-                        <Image src={event.banner || '/home/conf.png'} alt={event.title} fill className=" object-cover object-center" />
-                    </div>
+           <div className="grid grid-cols-3 gap-5 w-[95%] mx-auto max-lg:grid-cols-2 max-md:grid-cols-1">
+  {events.slice(0, 6).map((event) => (
+    <div
+      key={event.id}
+      className="bg-[#1E1E1E] rounded-xl overflow-hidden flex flex-col h-full"
+    >
+      <div className="relative w-full h-54">
+        <Image
+          src={event.banner || "/home/conf.png"}
+          alt={event.title}
+          fill
+          className="object-cover"
+        />
+      </div>
 
-                  <div className="p-5 flex flex-col gap-2 ">
-                      <h3 className='font-heading-secondary text-white max-md:text-[15px]!' >{event.title} </h3>
-                    <p className="font-family-figtree font-normal text-[14px] text-[#FFDD55] max-md:text-[12px] " >{formatDate(event.date)}</p>
-                    <p className="font-family-figtree font-normal text-[14px] text-white max-md:text-[12px] " >{event.description} </p>
-                  </div>
-                </div>
-                ))}
-            </div>
+      <div className="flex flex-col flex-1 p-5 gap-2">
+        <h3 className="font-heading-secondary text-white max-md:text-[15px]!">
+          {event.title}
+        </h3>
+
+        <p className="font-family-figtree text-[14px] text-[#FFDD55] max-md:text-[12px]">
+          {formatDate(event.date)}
+        </p>
+
+        <p className="font-family-figtree text-[14px] text-white max-md:text-[12px] flex-1">
+          {event.description}
+        </p>
+      </div>
+    </div>
+  ))}
+</div>
 
 
            <div className="flex items-center text-center justify-center mt-8 " >
