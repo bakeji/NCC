@@ -105,7 +105,7 @@ if (!post) notFound()
                         </div>
                         <div>
                             <p className="font-bold text-sm" style={{ color: '#02066F' }}>{post.author}</p>
-                            {/* <p className="text-gray-400 text-[11px] font-primary">{post.authorRole}</p> */}
+                            <p className="text-gray-400 text-[11px] font-primary">{post.authorRole}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3 text-[11px] text-gray-400 font-primary">
@@ -166,10 +166,8 @@ if (!post) notFound()
                     </div>
                     <div>
                         <p className="font-bold text-base" style={{ color: '#02066F' }}>{post.author}</p>
-                        {/* <p className="text-gray-400 text-xs font-primary mb-2">{post.authorRole}</p> */}
-                        {/* <p className="text-gray-600 text-sm font-primary leading-relaxed">
-                            A devoted teacher and minister at New Covenant Church Ifako, committed to bringing the Word of God to life in practical, everyday terms.
-                        </p> */}
+                         <p className="text-gray-400 text-xs font-primary mb-2">{post.authorRole}</p> 
+                        <p className="text-gray-600 text-sm font-primary leading-relaxed">{post.bio} </p>
                     </div>
                 </div>
 

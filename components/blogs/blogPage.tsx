@@ -73,7 +73,7 @@ export default function BlogPage() {
                                     className="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
                                     style={{ backgroundColor: '#E90000', color: '#fff' }}
                                 >
-                                    Featured
+                                   New
                                 </span>
                             </div>
 
