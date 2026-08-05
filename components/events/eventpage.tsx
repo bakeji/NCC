@@ -102,7 +102,7 @@ const nextEvent = events
       
 
       {/* Countdown */}
-      <section className="bg-[#C0152A] px-6 lg:px-20 py-5">
+      {nextEvent && <section className="bg-[#C0152A] px-6 lg:px-20 py-5">
         <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
           <div>
             <p className="uppercase text-xs tracking-widest text-white/70">
@@ -110,7 +110,7 @@ const nextEvent = events
             </p>
 
             <h2 className="text-white text-xl font-bold">
-              {nextEvent.title}
+              {nextEvent?.title}
             </h2>
           </div>
 
@@ -129,10 +129,11 @@ const nextEvent = events
           </div>
 
           <button className="bg-white text-[#C0152A] px-6 py-3 rounded-lg font-semibold">
-            <a href={nextEvent.link}>Reserve A Seat</a>
+            <a href={nextEvent?.link}>Reserve A Seat</a>
           </button>
         </div>
       </section>
+}
 
       {/* Filter */}
       <section className="px-6 lg:px-20 py-8 border-b">
@@ -154,10 +155,10 @@ const nextEvent = events
       </section>
 
       {/* Featured Event */}
-      <section className="px-6 lg:px-20 py-16">
+      { nextEvent && <section className="px-6 lg:px-20 py-16">
         <div className="grid lg:grid-cols-2 rounded-2xl overflow-hidden border">
           <div className="bg-linear-to-br from-[#132a5c] to-[#0A1F44] min-h-80 bg-no-repeat bg-center bg-cover  flex items-center justify-center text-7xl"
-          style={{ backgroundImage: `url(${nextEvent.banner})` }}
+          style={{ backgroundImage: `url(${nextEvent?.banner})` }}
           >
         
           </div>
@@ -168,15 +169,15 @@ const nextEvent = events
             </span>
 
             <h2 className="text-4xl font-bold mt-4">
-              {nextEvent.title}
+              {nextEvent?.title}
             </h2>
 
             <p className="mt-4 text-slate-600">
-              {nextEvent.description}
+              {nextEvent?.description}
             </p>
 
             <div className="flex gap-4 mt-8">
-             { nextEvent.link &&  <button className="bg-[#C0152A] text-white px-6 py-3 rounded-lg">
+             { nextEvent?.link &&  <button className="bg-[#C0152A] text-white px-6 py-3 rounded-lg">
                 <a href={nextEvent.link}>Learn More</a> 
               </button>}
 
@@ -186,7 +187,7 @@ const nextEvent = events
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Event Cards */}
       <section className="px-6 lg:px-20 pb-20">
