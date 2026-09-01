@@ -4,13 +4,6 @@ import { useState, useEffect } from 'react'
 export default function HeroSection() {
   const [showNotLiveModal, setShowNotLiveModal] = useState(false)
   const [showLocationMap, setShowLocationMap] = useState(false)
-  const [mounted, setMounted] = useState(false)
-
-  // Trigger entrance animation after mount
-  useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 80)
-    return () => clearTimeout(t)
-  }, [])
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -63,57 +56,37 @@ export default function HeroSection() {
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-3xl mx-auto pt-24 pb-16">
 
-          {/* Eyebrow label — fades in first */}
-          <span
-            className={`inline-block text-[#C9A84C] text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5 transition-all duration-500 ${
-              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-            }`}
-          >
+          {/* Eyebrow label */}
+          <span className="inline-block text-[#C9A84C] text-xs md:text-sm font-semibold uppercase tracking-[0.2em] mb-5">
             New Covenant Church · Ifako, Lagos
           </span>
 
-          {/* Headline — slides up */}
-          <h1
-            className={`hero-font text-white text-[clamp(2.2rem,6vw,3.75rem)] leading-[1.1] tracking-tight mb-5 transition-all duration-600 delay-100 ${
-              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-            }`}
-          >
+          {/* Headline */}
+          <h1 className="hero-font text-white text-[clamp(2.2rem,6vw,3.75rem)] leading-[1.1] tracking-tight mb-5">
             Making Disciples
             <br />
             <span className="text-[#C9A84C]">of All Nations</span>
           </h1>
 
           {/* Subtext */}
-          <p
-            className={`font-primary text-white/80 text-base md:text-lg max-w-lg leading-relaxed mb-10 transition-all duration-600 delay-200 ${
-              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-            }`}
-          >
+          <p className="font-primary text-white/80 text-base md:text-lg max-w-lg leading-relaxed mb-10">
             Join us in worship, grow in community, and experience
             God&apos;s presence in a deeper way.
           </p>
 
           {/* CTAs */}
-          <div
-            className={`flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto transition-all duration-600 delay-300 ${
-              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-            }`}
-          >
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
             <button
               onClick={handleWatchLive}
-              className="group relative w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-[#E90000] text-white heading-primary overflow-hidden transition-all duration-200 hover:shadow-lg hover:shadow-red-900/30 hover:-translate-y-0.5 active:translate-y-0"
+              className="group relative w-full cursor-pointer sm:w-auto flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-[#E90000] text-white heading-primary overflow-hidden transition-colors duration-200 hover:shadow-lg hover:shadow-red-900/30"
             >
-              {/* Pulse dot — live indicator */}
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
-              </span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
               Watch Live
             </button>
 
             <button
               onClick={() => setShowLocationMap(true)}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-white/10 border border-white/30 text-white heading-primary backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-[#02066F] hover:-translate-y-0.5 active:translate-y-0"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-8 rounded-full bg-white/10 border border-white/30 text-white heading-primary transition-colors duration-200 cursor-pointer hover:bg-white hover:text-[#02066F]"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -124,27 +97,20 @@ export default function HeroSection() {
           </div>
 
           {/* Service time nudge */}
-          <p
-            className={`mt-8 text-white/40 text-xs tracking-wide transition-all duration-600 delay-500 ${
-              mounted ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
+          <p className="mt-8 text-white/40 text-xs tracking-wide">
             Sundays 9:00 AM · Tuesdays 6:00 PM
           </p>
         </div>
-
-        {/* Bottom fade into page content */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t from-[#02066F]/30 to-transparent" />
       </section>
 
       {/* ── Not Live Modal ── */}
       {showNotLiveModal && (
         <div
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4"
           onClick={() => setShowNotLiveModal(false)}
         >
           <div
-            className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+            className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="text-5xl mb-4">📺</div>
@@ -167,7 +133,7 @@ export default function HeroSection() {
       {/* ── Location Modal ── */}
       {showLocationMap && (
         <div
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4"
           onClick={() => setShowLocationMap(false)}
         >
           <div
@@ -206,6 +172,7 @@ export default function HeroSection() {
 
               <div className="flex gap-3">
                 <a
+                
                   href={`https://www.google.com/maps/dir/?api=1&destination=${CHURCH_LOCATION.lat},${CHURCH_LOCATION.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -221,6 +188,7 @@ export default function HeroSection() {
                 >
                   Open in Maps
                 </a>
+                
               </div>
             </div>
           </div>
