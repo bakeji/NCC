@@ -1,8 +1,10 @@
 import { useEvents } from "@/lib/hooks/useEvents"
+import { upcomingOnly } from "@/lib/hooks/useDates"
 
 
 export default function UpcomingEvent(){
-    const {events} = useEvents()
+    const {events: allEvents} = useEvents()
+    const events = upcomingOnly(allEvents)
     return(
         <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
           <div className="border-b border-gray-200 px-6 py-4">

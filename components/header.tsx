@@ -18,6 +18,7 @@ export default function Header() {
     { name: 'Prayer Request', link: '/prayer' },
     { name: 'Events', link: '/events' },
     { name: 'Blog', link: '/blog' },
+    { name: 'Building Project', link: '/projects/building-project' },
   ]
 
   // Add a subtle background when scrolled (only on non-listen pages where header is over a hero image)

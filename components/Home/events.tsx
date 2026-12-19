@@ -2,10 +2,11 @@
 import { useEvents } from "@/lib/hooks/useEvents"
 import Image from "next/image"
 import Spinner from "../spinner"
-import { formatDate } from "@/lib/hooks/useDates"
+import { formatDate, upcomingOnly } from "@/lib/hooks/useDates"
 import Link from "next/link"
 export default function Events(){
-    const {events, loading} = useEvents()
+    const {events: allEvents, loading} = useEvents()
+    const events = upcomingOnly(allEvents)
 
 
 
@@ -17,6 +18,12 @@ export default function Events(){
             </div>
 
             {loading &&   <Spinner text="loading events..." />}
+
+            {!loading && !events.length && (
+              <p className="text-center text-white/70 font-family-figtree mb-4">
+                There are no upcoming events. Check back later.
+              </p>
+            )}
 
            <div className="grid grid-cols-3 gap-5 w-[95%] mx-auto max-lg:grid-cols-2 max-md:grid-cols-1">
   {events.slice(0, 6).map((event) => (
