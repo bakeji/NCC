@@ -280,7 +280,7 @@ export default function BuildingProject() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-6 text-sm text-gray-600">
-            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-[#02066F]" /> About 490 seats across the auditorium and gallery</span>
+            <span className="flex items-center gap-2"><Users className="h-4 w-4 text-[#02066F]" /> 500 seats across the auditorium and gallery</span>
             <span className="flex items-center gap-2"><Stethoscope className="h-4 w-4 text-[#02066F]" /> On-site clinic</span>
             <span className="flex items-center gap-2"><Car className="h-4 w-4 text-[#02066F]" /> Covered parking</span>
           </div>
