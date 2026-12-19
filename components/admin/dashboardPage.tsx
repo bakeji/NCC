@@ -8,6 +8,7 @@ import RecentActivity from './recentActivity';
 import UpcomingEvent from './upcomingEvents';
 import { useBlogs } from '@/lib/hooks/useblogs';
 import { useEvents } from '@/lib/hooks/useEvents';
+import { upcomingOnly } from '@/lib/hooks/useDates';
 import VisitorsStats from './visitorsStat';
 import { useAudio } from '@/lib/hooks/useAudio';
 import { useSermons } from '@/lib/hooks/useSermon';
@@ -32,7 +33,7 @@ const DashboardPage = () => {
     },
     {
       title: 'Upcoming Events',
-      value: events.length,
+      value: upcomingOnly(events).length,
       icon: Calendar,
       color: 'blue' as const,
     },

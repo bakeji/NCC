@@ -1,6 +1,6 @@
 "use client";
 
-import { formatDate } from "@/lib/hooks/useDates";
+import { formatDate, upcomingOnly } from "@/lib/hooks/useDates";
 import { useEvents } from "@/lib/hooks/useEvents";
 import { useEffect, useState } from "react";
 import Spinner from "../spinner";
@@ -16,11 +16,11 @@ export default function Events() {
     secs: "00",
   });
   
-  const {events, loading} = useEvents()
+  const {events: allEvents, loading} = useEvents()
 
-const nextEvent = events
-  .filter(e => new Date(e.date) > new Date())
-  .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
+  // Only events whose date hasn't passed, soonest first
+  const events = upcomingOnly(allEvents)
+  const nextEvent = events[0];
 
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const nextEvent = events
     const interval = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(interval);
-  }, [events]);
+  }, [nextEvent?.date]);
 
 
   const tabs = [
@@ -72,13 +72,6 @@ const nextEvent = events
             <Spinner text="Loading Events..." />
         </div>
     )
-  }
-
-  if(!events.length){
-    <div>
-        <p>There are no upcoming events</p>
-        <p>check back later</p>
-    </div>
   }
 
  const filteredEvents = events.filter((event) => {
@@ -194,6 +187,13 @@ const nextEvent = events
         <h2 className="text-3xl font-bold mb-8">
           Upcoming Events
         </h2>
+
+        {!filteredEvents.length && (
+          <div className="rounded-xl border border-dashed p-10 text-center text-slate-500">
+            <p className="font-semibold text-slate-700">There are no upcoming events</p>
+            <p className="mt-1 text-sm">Check back later.</p>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filteredEvents.map((event) => (

@@ -7,6 +7,7 @@ export default function Footer() {
     { name: "Prayer Request", link: "/prayer" },
     { name: "Events", link: "/events" },
     { name: "Blog", link: "/blog" },
+    { name: "Building Project", link: "/projects/building-project" },
   ]
 
   return (
